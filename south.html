@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+    }
+
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      z-index: 1000;
+      font-weight: 600;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+   
+    .navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding:0px;
+  margin: 0 auto;
+  position: relative;
+}
+   
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+      font-size: 17px;
+      font-weight: 600;
+      padding: 8px 16px;
+      transition: background 0.3s;
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+   .navbar ul li a {
+  font-family: 'Avenir', 'Futura', 'Gotham', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 300;
+  font-size: 14px;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  padding: 4px 8px;
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3.5px;
+  width: 0%;
+  height: 2px;
+  background-color: rgb(0, 0, 0);
+  transition: width 0.3s ease-in-out;
+  border-radius: 2px;
+}
+
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+
+    .logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  height: 100px;
+  margin-top: 12px; /* Optional: adjust or remove */
+}
+
+   .navbar-underline {
+  position: absolute;
+  top: 100px; /* adjust depending on layout */
+  width: 100%;
+  height: 1px;
+  background-color: #333;
+}
+
+
+.Title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 200px;
+  margin-bottom: 10px; /* reduce this */
+}
+     
+
+   .south-para {
+  max-width: 900px;
+  margin: 10px auto 60px; /* reduced top margin */
+  font-size: 17px;
+  line-height: 1.7;
+  color: #444;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  padding: 0 20px;
+}
+
+
+     .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background-color: white;
+      width: 550px;
+      height: 320px;
+      border: 1px solid #ccc;
+      border-radius: 0px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+      box-shadow: none;
+      
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 550px;
+}
+
+.card-info {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 40px;
+  padding: 0 10px;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 5px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+/* Footer styles */
+    .footer {
+      background-color: #ffffff; /* changed to white */
+      color: #111111; /* dark text for contrast */
+      padding: 60px 20px 30px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border-top: 0.5px solid #9b9696; /* black line on top */
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-follow {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .footer-follow h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #111; /* dark */
+    }
+
+    .social-icons a img {
+      width: 30px;
+      height: 30px;
+      margin: 0 8px;
+      filter: brightness(0) invert(0); /* invert removed for normal color icons */
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover img {
+      transform: scale(1.2);
+    }
+
+    /* Footer logo (only logo image now) */
+    .footer-logo-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .footer-logo-heading img {
+      max-width: 250px;
+      height: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 220px;
+      margin: 20px 10px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #111111; /* dark */
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #000000;
+    }
+
+    .footer-column.newsletter input[type="text"],
+    .footer-column.newsletter input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .footer-column.newsletter label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #555555;
+    }
+
+    .footer-column.newsletter button {
+      padding: 10px 20px;
+      background-color: #111111;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .footer-column.newsletter button:hover {
+      background-color: #333333;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 13px;
+      color: #666666;
+    }
+
+  
+
+  </style>
+</head>
+<body>
+ 
+            <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <ul class="nav-left">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#">DESTINATIONS</a></li>
+         <li><a href="gallery.html">GALLERY</a></li>
+      </ul>
+
+      <div class="logo">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <ul class="nav-right">
+        <li><a href="route.html">ROUTE </a></li>
+          <li><a href="About.html">ABOUT</a></li>
+           <li><a href="contact.html">CONTACT US</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Underline below the navbar -->
+<div class="navbar-underline"></div>
+
+      <!-- Title -->
+   <div class="Title">
+    THE BEST BEACHES IN SOUTH
+ </div>
+ 
+       <!-- Para -->
+ <div class="south-para">
+  The southern region of Pakistan is home to a coastline that stretches along the Arabian Sea,<br>
+   offering some of the most breathtaking and diverse beach landscapes in the country.<br>
+    From bustling beach towns to untouched natural sanctuaries, the South is where sun, sand, and culture meet.
+  
+</div>
+
+        
+     <!-- Beach Cards -->
+ <div class="card-container">
+  <div class="card-wrapper">
+    <div class="card">
+      <img src="south1.jpg" alt="Beach 1" class="card-image" />
+    </div>
+    <div class="card-info">
+      <div class="card-title"> Playa Blanca, Colombia</div>
+      <div class="card-desc">the corner for pure white sands and unbelievably turquoise waters at Playa Blanca.
+
+</div>
+    </div>
+  </div>
+
+  <div class="card-wrapper">
+    <div class="card">
+      <img src="south2.jpg" alt="Beach 2" class="card-image" />
+    </div>
+    <div class="card-info">
+      <div class="card-title"> Mancora, Peru</div>
+      <div class="card-desc"> the waves and watch stunning sunsets from Mancora, named Peru’s best beach town. If you love surfing.</div>
+    </div>
+  </div>
+
+  <div class="card-wrapper">
+    <div class="card">
+      <img src="south3.jpg" alt="Beach 3" class="card-image" />
+    </div>
+    <div class="card-info">
+      <div class="card-title"> Paraty, Braz</div>
+      <div class="card-desc"> some of which are the best beaches in South America. It's the ultimate beach break destination.</div>
+    </div>
+  </div>
+
+  <div class="card-wrapper">
+    <div class="card">
+      <img src="south4.jpg" alt="Beach 4" class="card-image" />
+    </div>
+    <div class="card-info">
+      <div class="card-title">Tayrona National Park, Colombia</div>
+      <div class="card-desc">If you ask a Colombian local where the most beautiful beach in Colombia is, they’d say Tayrona National Park, simply because of its jaw-dropping natural beauty. </div>
+    </div>
+  </div>
+</div>
+
+
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-follow">
+        <h3>FOLLOW US</h3>
+        <div class="social-icons">
+          <a href="#"><img src="fb.svg" alt="Facebook" /></a>
+          <a href="#"><img src="tw.svg" alt="Twitter" /></a>
+          <a href="#"><img src="insta.svg" alt="Instagram" /></a>
+          <a href="#"><img src="yt.svg" alt="YouTube" /></a>
+        </div>
+      </div>
+
+      <div class="footer-logo-heading">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-column">
+          <ul>
+            <li><a href="#">The World’s Best, 2025</a></li>
+            <li><a href="#">North America’s Best 2025</a></li>
+            <li><a href="#">Europe’s Best, 2025</a></li>
+            <li><a href="#">Best of the Best</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Previous Lists</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>ABOUT US</h4>
+          <ul>
+           <li><a href="index.html">HOME</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="route.html">ROUTE</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>LEGAL</h4>
+          <ul>
+            <li><a href="#">Privacy & Cookies</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column newsletter">
+          <h4>BE THE FIRST TO HEAR ABOUT OUR NEW LISTS</h4>
+          <form>
+            <input id="first-name" name="first-name" type="text" required placeholder="First Name*" />
+            <input id="email" name="email" type="email" required placeholder="Email Address*" />
+            <input type="checkbox" id="updates" name="updates" />
+            <label for="updates">
+              I would like to be kept updated on exclusive news, travel inspiration
+              and offers from The World’s 50 Best Beaches. To learn more, visit our
+              <a href="#">Privacy Policy</a>.
+            </label>
+            <button type="submit">SIGN UP</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; The World’s Best Inc, 2025.</p>
+    </div>
+  </footer>
+   
+</body>
+</html>

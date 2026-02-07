@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The World's Best Beaches, 2025 - Voted by Travel Experts</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+    }
+
+    .hero {
+      background: url('4.jpg') no-repeat center center/cover;
+      height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    /* logo styling */
+
+    .hero-logo {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+    }
+
+    .hero-logo img {
+      max-width: 60%;
+      height: auto;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    }
+
+      /* Dropdown container */
+.dropdown {
+  position: relative;
+}
+
+/* Dropdown menu styles */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;      /* Appears below the parent */
+  left: 0;        /* Align to left side */
+  background-color: transparent; /* Transparent background */
+  min-width: 120px;
+  z-index: 1000;
+  padding: 0;
+  margin: 0;
+}
+
+
+.dropdown-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 12px;
+  color: white;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+
+    /* Navbar container */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 40px;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      z-index: 1000;
+      font-weight: 600;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Navbar ul */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2em;
+      padding: 1em;
+    }
+
+    /* Navbar links */
+    nav ul li a {
+      font-family: 'Avenir', 'Futura', 'Gotham', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-weight: 300;
+      font-size: 14px;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Underline effect */
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 4px;
+      left: 0;
+      background-color: white;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Discover Section */
+    .section__discover {
+      padding-top: 45px;
+      padding-bottom: 60px;
+      background-color: #ffffff;
+    }
+
+    .discover__container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .discover {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 images per row */
+      gap: 16px;
+      width: 100%;
+      margin-top: 70px;
+    }
+
+    .discover__container h2 {
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: bold;
+      font-size: 32px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      color: #000;
+    }
+
+    .discover__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* UPDATED IMAGE STYLE TO KEEP ALL IMAGES UNIFORM */
+    .discover__image {
+      width: 100%;
+      height: 180px;      /* fixed height */
+      object-fit: cover;  /* crop/scale to fill */
+      border-radius: 8px; /* optional rounded corners */
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* optional subtle shadow */
+    }
+
+    .discover__title {
+      margin-top: 40px;
+      margin-bottom: 44px;
+      font-size: 15px;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .discover__title span {
+      display: block;
+      margin-top: 6px;
+    }
+
+    .discover__link {
+      color: #000;
+      font-size: 12.5px;
+      text-underline-offset: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .press__item img {
+        max-width: 70px;
+        width: 100%;
+        height: auto;
+      }
+
+      .discover {
+        grid-template-columns: 1fr; /* 1 image per row on small screens */
+      }
+    }
+
+    .section__beach-intro {
+  margin-top: 120px;
+  margin-bottom: 60px;
+  background-color: #ffffff;
+}
+
+.beach__container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.beach__heading{
+  font-size: 34px;
+  font-weight: bolder;
+  text-align: center;
+}
+
+.beach__description {
+  font-size: 17px;
+  line-height: 2;
+  text-align: center;
+  font-weight: 400;
+  color: #333;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+
+    /* Section Love */
+.section__love {
+  margin-top: 180px;
+  margin-bottom: 300px;
+  background-color: #ffffff;
+}
+
+  .section__love-title {
+    display: block;
+    margin-bottom: 25px;
+  }
+
+
+.section__love-title {
+  display: none;
+  font-size: 28px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.love__container {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 0;
+  padding: 0 20px;
+}
+
+.love__image {
+  position: absolute;
+  right: 30px;
+  top: -107px;
+  z-index: -1;
+}
+
+.love__label {
+  position: absolute;
+  right: -70px;
+  top: -30px;
+  font-size: 10.4px;
+  color: rgb(0, 0, 0);
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.06em;
+  transform: rotate(-90deg);
+}
+
+.love__item {
+  padding: 70px 55px 36px 41px;
+  background: #fff;
+  max-width: 460px;
+  width: 100%;
+  margin-left: 200px;
+}
+
+.love__title {
+  font-size: 31.25px;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+.love__text {
+  font-size: 12.5px;
+  line-height: 2;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Footer styles */
+    .footer {
+      background-color: #ffffff; /* changed to white */
+      color: #111111; /* dark text for contrast */
+      padding: 60px 20px 30px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border-top: 0.5px solid #9b9696; /* black line on top */
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-follow {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .footer-follow h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #111; /* dark */
+    }
+
+    .social-icons a img {
+      width: 30px;
+      height: 30px;
+      margin: 0 8px;
+      filter: brightness(0) invert(0); /* invert removed for normal color icons */
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover img {
+      transform: scale(1.2);
+    }
+
+    /* Footer logo (only logo image now) */
+    .footer-logo-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .footer-logo-heading img {
+      max-width: 250px;
+      height: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 220px;
+      margin: 20px 10px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #111111; /* dark */
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #000000;
+    }
+
+    .footer-column.newsletter input[type="text"],
+    .footer-column.newsletter input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .footer-column.newsletter label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #555555;
+    }
+
+    .footer-column.newsletter button {
+      padding: 10px 20px;
+      background-color: #111111;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .footer-column.newsletter button:hover {
+      background-color: #333333;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 13px;
+      color: #666666;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar and Hero Section -->
+  <div class="hero">
+    <nav class="navbar">
+      <ul>
+         <li><a href="index.html">Home</a></li>
+
+        <li class="dropdown">
+      <a href="#">Destination</a>
+      <ul class="dropdown-menu">
+        <li><a href="north.html">NORTH</a></li>
+        <li><a href="south.html">SOUTH</a></li>
+        <li><a href="east.html">EAST</a></li>
+        <li><a href="west.html">WEST</a></li>
+      </ul>
+    </li>
+
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="route.html">Route</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-logo">
+      <img src="logo.png" alt="logo" />
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Section Discover -->
+    <section class="section__discover">
+      <div class="discover__container">
+        <h2>DISCOVER THE BEST BEACHES ON EARTH</h2>
+
+        <div class="discover">
+          <div class="discover__item">
+            <img class="discover__image" src="n1.png" alt="discover image" />
+            <p class="discover__title">
+              NORTH BEST BEACHES
+              <span>2025</span>
+            </p>
+            <a href="north.html" class="discover__link">VIEW LIST</a>
+          </div>
+
+          <div class="discover__item">
+            <img class="discover__image" src="s1.png" alt="discover image" />
+            <p class="discover__title">
+              SOUTH BEST BEACHES
+              <span>2025</span>
+            </p>
+            <a href="south.html" class="discover__link">VIEW LIST</a>
+          </div>
+
+          <div class="discover__item">
+            <img class="discover__image" src="e1.png" alt="discover image" />
+            <p class="discover__title">
+              EAST BEST BEACHES
+              <span>2025</span>
+            </p>
+            <a href="east.html" class="discover__link">VIEW LIST</a>
+          </div>
+
+          <div class="discover__item">
+            <img class="discover__image" src="w1.png" alt="discover image" />
+            <p class="discover__title">
+              WEST BEST BEACHES
+              <span>2025</span>
+            </p>
+            <a href="west.html" class="discover__link">VIEW LIST</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+   <!-- image card intro -->
+
+  <section class="section__beach-intro">
+  <div class="beach__container">
+    <p class="beach__heading">
+      Welcome to a celebration of the world's most captivating coastlines
+      </p>
+      <p class="beach__description">Whether it's the soft white sands, the rhythmic crash of waves, or the golden hues of a sunset over the ocean, beaches have a timeless way of bringing peace and inspiration. Our mission is to share this beauty with you—one breathtaking shoreline at a time.
+    </p>
+  </div>
+</section>
+
+
+  <!-- Section Love -->
+<section class="section__love">
+  <div class="love__container">
+    <h2 class="section__love-title">FOR THE LOVE OF BEACHES.</h2>
+    <div class="love">
+      <img
+        class="love__image"
+        src="love_img.png"
+        alt="Maya Bay Beach in Thailand"
+        width="808"
+      />
+      <div class="love__label">MAYA BAY, THAILAND</div>
+      <div class="love__item">
+        <h4 class="love__title">FOR THE LOVE OF BEACHES.</h4>
+        <p class="love__text">
+          Created by beach lovers, for beach lovers.
+        </p>
+        <p class="love__text">
+          We understand the amazing impact that a truly exceptional beach can have on one's mood and sense of well-being. It is our hope that through The World's 50 Best Beaches, we can inspire others to embark on their own beach adventures, to explore the wonders of nature, and to experience the joy that can be found along the world's most stunning shorelines.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-follow">
+        <h3>FOLLOW US</h3>
+        <div class="social-icons">
+          <a href="#"><img src="fb.svg" alt="Facebook" /></a>
+          <a href="#"><img src="tw.svg" alt="Twitter" /></a>
+          <a href="#"><img src="insta.svg" alt="Instagram" /></a>
+          <a href="#"><img src="yt.svg" alt="YouTube" /></a>
+        </div>
+      </div>
+
+      <div class="footer-logo-heading">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-column">
+          <ul>
+            <li><a href="#">The World’s Best, 2025</a></li>
+            <li><a href="#">North America’s Best 2025</a></li>
+            <li><a href="#">Europe’s Best, 2025</a></li>
+            <li><a href="#">Best of the Best</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Previous Lists</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>ABOUT US</h4>
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="route.html">ROUTE</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>LEGAL</h4>
+          <ul>
+            <li><a href="#">Privacy & Cookies</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column newsletter">
+          <h4>BE THE FIRST TO HEAR ABOUT OUR NEW LISTS</h4>
+          <form>
+            <input id="first-name" name="first-name" type="text" required placeholder="First Name*" />
+            <input id="email" name="email" type="email" required placeholder="Email Address*" />
+            <input type="checkbox" id="updates" name="updates" />
+            <label for="updates">
+              I would like to be kept updated on exclusive news, travel inspiration
+              and offers from The World’s 50 Best Beaches. To learn more, visit our
+              <a href="#">Privacy Policy</a>.
+            </label>
+            <button type="submit">SIGN UP</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; The World’s Best Inc, 2025.</p>
+    </div>
+  </footer>
+</body>
+</html>

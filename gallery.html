@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery - The World's Best Beaches</title>
+   <link rel="icon" href="logo.png" type="image/png">
+
+  <style>
+
+     * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+    }
+
+     /* Dropdown container */
+.dropdown {
+  position: relative;
+}
+
+/* Dropdown menu styles */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;      /* Appears below the parent */
+  left: 0;        /* Align to left side */
+  background-color: transparent; /* Transparent background */
+  min-width: 120px;
+  z-index: 1000;
+  padding: 0;
+  margin: 0;
+}
+
+
+.dropdown-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 12px;
+  color: white;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      z-index: 1000;
+      font-weight: 600;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+   
+    .navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding:0px;
+  margin: 0 auto;
+  position: relative;
+}
+   
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+      font-size: 17px;
+      font-weight: 600;
+      padding: 8px 16px;
+      transition: background 0.3s;
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+   .navbar ul li a {
+  font-family: 'Avenir', 'Futura', 'Gotham', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 300;
+  font-size: 14px;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  padding: 4px 8px;
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3.5px;
+  width: 0%;
+  height: 2px;
+  background-color: rgb(0, 0, 0);
+  transition: width 0.3s ease-in-out;
+  border-radius: 2px;
+}
+
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+
+    .logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  height: 100px;
+  margin-top: 12px; /* Optional: adjust or remove */
+}
+
+   .navbar-underline {
+  position: absolute;
+  top: 100px; /* adjust depending on layout */
+  width: 100%;
+  height: 1px;
+  background-color: #333;
+}
+
+
+    /* Container for the entire section */
+    .section__destinations {
+      margin-top: 147px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 20px;
+    }
+
+    .section__destinations h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .section__destinations h3 {
+      max-width: 767px;
+      margin: 0 auto 40px auto;
+      text-align: center;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .section__destinations h3 a {
+      color: rgb(0, 0, 0);
+      line-height: 1.2;
+      text-transform: lowercase;
+      text-decoration: none;
+    }
+
+    /* Destination Grid Layout */
+    .destination {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 43px;
+      padding: 60px 0;
+    }
+
+    .destination.destination__double .destination__item-large {
+      grid-column: span 2;
+    }
+
+    /* Destination Item */
+    .destination__item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fixed height image container for consistent image sizes */
+    .destination__item-image {
+      position: relative;
+      width: 100%;
+      height: 550px; /* Fixed height */
+      overflow: hidden;
+    }
+
+    /* Large images and small images are in the same container but only one is visible depending on screen size */
+    .destination__item-image--large {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .destination__item-image--small {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Label (Text) */
+    .destination__item-label {
+      position: absolute;
+      left: -20px;
+      top: 0;
+      font-size: 10.4px;
+      color: rgb(0, 0, 0);
+      line-height: 1.2;
+      text-align: center;
+      letter-spacing: 0.06em;
+      transform: rotate(-180deg);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      user-select: none;
+    }
+
+    /* Titles, Texts, and Links */
+    .destination__item-title {
+      font-size: 18.6px;
+      color: rgb(0, 0, 0);
+      line-height: 1.2;
+      margin-top: 30px;
+      font-weight: 500;
+    }
+
+    .destination__item-text {
+      font-size: 15.5px;
+      color: rgb(78, 78, 78);
+      line-height: 1.2;
+      margin-top: 20px;
+      padding-right: 20px;
+      padding-bottom: 28px;
+    }
+
+    .destination__item-link {
+      display: flex;
+      margin-top: auto;
+      font-size: 12.5px;
+      color: rgb(78, 78, 78);
+      line-height: 1.2;
+      text-underline-offset: 8px;
+    }
+
+    /* Hover effect */
+    .destination__item:hover img {
+      transform: scale(1.03);
+      transition: transform 0.3s ease;
+    }
+
+/* Footer styles */
+    .footer {
+      background-color: #ffffff; /* changed to white */
+      color: #111111; /* dark text for contrast */
+      padding: 60px 20px 30px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border-top: 0.5px solid #9b9696; /* black line on top */
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-follow {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .footer-follow h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #111; /* dark */
+    }
+
+    .social-icons a img {
+      width: 30px;
+      height: 30px;
+      margin: 0 8px;
+      filter: brightness(0) invert(0); /* invert removed for normal color icons */
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover img {
+      transform: scale(1.2);
+    }
+
+    /* Footer logo (only logo image now) */
+    .footer-logo-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .footer-logo-heading img {
+      max-width: 250px;
+      height: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 220px;
+      margin: 20px 10px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #111111; /* dark */
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #000000;
+    }
+
+    .footer-column.newsletter input[type="text"],
+    .footer-column.newsletter input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .footer-column.newsletter label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #555555;
+    }
+
+    .footer-column.newsletter button {
+      padding: 10px 20px;
+      background-color: #111111;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .footer-column.newsletter button:hover {
+      background-color: #333333;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 13px;
+      color: #666666;
+    }
+
+  </style>
+</head>
+<body>
+
+     <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <ul class="nav-left">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#">DESTINATIONS</a></li>
+         <li><a href="gallery.html">GALLERY</a></li>
+      </ul>
+
+      <div class="logo">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <ul class="nav-right">
+        <li><a href="route.html">ROUTE </a></li>
+          <li><a href="About.html">ABOUT</a></li>
+           <li><a href="contact.html">CONTACT US</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Underline below the navbar -->
+<div class="navbar-underline"></div>
+
+  <main>
+    <!-- Section Destinations -->
+    <section class="section__destinations">
+      <h2>EXPLORE GALLERY</h2>
+      <h3>
+        Looking for inspiration for your next beach vacation? Check out all of the different destinations around the world and their amazing beaches.
+      </h3>
+
+      <!-- 2 Columns 1st Large 2nd Normal -->
+      <div class="destination destination__double">
+        <div class="destination__item destination__item-large">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b1.png" alt="Trunk Bay, USVI" />
+            <p class="destination__item-label">TRUNK BAY, USVI</p>
+          </div>
+          <p class="destination__item-title">THE CARIBBEAN</p>
+          <p class="destination__item-text">
+            Widely considered to be the world's best destination for tropical beaches, the Caribbean does not disappoint.
+          </p>
+        </div>
+
+        <div class="destination__item destination__item-normal">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b2.png" alt="Shoal Bay East" />
+            <p class="destination__item-label">SHOAL BAY EAST</p>
+          </div>
+          <p class="destination__item-title">ANGUILLA</p>
+          <p class="destination__item-text">
+            Spoiled with almost its entire coast, facing multiple different directions, lined with stunning beaches, Anguilla is the Caribbean at its best.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Columns -->
+      <div class="destination">
+        <div class="destination__item">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b3.png" alt="Klein Knip" />
+            <p class="destination__item-label">KLEIN KNIP</p>
+          </div>
+          <p class="destination__item-title">CURAÇAO</p>
+          <p class="destination__item-text">
+            There's a reason this country is famous for an electric blue liqueur. Curaçao's neon blue beaches are a must for any beach lover.
+          </p>
+        </div>
+        <div class="destination__item">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b4.png" alt="Baio do Sancho, Brazil" />
+            <p class="destination__item-label">BAIO DO SANCHO, BRAZIL</p>
+          </div>
+          <p class="destination__item-title">SOUTH AMERICA</p>
+          <p class="destination__item-text">
+            South America has a diverse range of spectacular beaches, which are often overlooked by travelers around the world.
+          </p>
+        </div>
+        <div class="destination__item third__item">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b5.png" alt="MacWay Falls, California" />
+            <p class="destination__item-label">MACWAY FALLS, CALIFORNIA</p>
+          </div>
+          <p class="destination__item-title">NORTH AMERICA</p>
+          <p class="destination__item-text">
+            From the shores of the South Pacific to the edge of the Atlantic, North America has many amazing beaches to discover.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2 Columns 1st Normal 2nd Large  -->
+      <div class="destination destination__double">
+        <div class="destination__item destination__item-normal">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b6.png" alt="Cala Goloritzé, Italy" />
+            <p class="destination__item-label">CALA GOLORITZE, ITALY</p>
+          </div>
+          <p class="destination__item-title">EUROPE</p>
+          <p class="destination__item-text">
+            Europe's incredible beaches are frequently overlooked by visitors, due to the many other attractions the continent has to offer. But they are not to be missed.
+          </p>
+        </div>
+        <div class="destination__item destination__item-large">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b7.png" alt="One Foot Island, Cook Islands" />
+            <p class="destination__item-label">ONE FOOT ISLAND, COOK ISLANDS</p>
+          </div>
+          <p class="destination__item-title">SOUTH PACIFIC</p>
+          <p class="destination__item-text">
+            The South Pacific is the world's most exotic beach destination, spanning an area 63 times the size of the Caribbean.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2 Columns 1st Large 2nd Normal -->
+      <div class="destination destination__double">
+        <div class="destination__item destination__item-large">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b8.png" alt="Kelingking Beach, Indonesia" />
+            <p class="destination__item-label">KELINGKING BEACH, INDONESIA</p>
+          </div>
+          <p class="destination__item-title">ASIA</p>
+          <p class="destination__item-text">
+            No area has a more diverse collection of beaches than Asia—from limestone cliffs to palm-lined shores.
+          </p>
+        </div>
+        <div class="destination__item destination__item-normal">
+          <div class="destination__item-image">
+            <img class="destination__item-image--large" src="b9.png" alt="Anse Lazio, Seychelles" />
+            <p class="destination__item-label">ANSE LAZIO, SEYCHELLES</p>
+          </div>
+          <p class="destination__item-title">AFRICA</p>
+          <p class="destination__item-text">
+            Africa’s beaches are untouched and undiscovered, offering a stretch of paradise all to yourself.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-follow">
+        <h3>FOLLOW US</h3>
+        <div class="social-icons">
+          <a href="#"><img src="fb.svg" alt="Facebook" /></a>
+          <a href="#"><img src="tw.svg" alt="Twitter" /></a>
+          <a href="#"><img src="insta.svg" alt="Instagram" /></a>
+          <a href="#"><img src="yt.svg" alt="YouTube" /></a>
+        </div>
+      </div>
+
+      <div class="footer-logo-heading">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-column">
+          <ul>
+            <li><a href="#">The World’s Best, 2025</a></li>
+            <li><a href="#">North America’s Best 2025</a></li>
+            <li><a href="#">Europe’s Best, 2025</a></li>
+            <li><a href="#">Best of the Best</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Previous Lists</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>ABOUT US</h4>
+          <ul>
+           <li><a href="index.html">HOME</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="route.html">ROUTE</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>LEGAL</h4>
+          <ul>
+            <li><a href="#">Privacy & Cookies</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column newsletter">
+          <h4>BE THE FIRST TO HEAR ABOUT OUR NEW LISTS</h4>
+          <form>
+            <input id="first-name" name="first-name" type="text" required placeholder="First Name*" />
+            <input id="email" name="email" type="email" required placeholder="Email Address*" />
+            <input type="checkbox" id="updates" name="updates" />
+            <label for="updates">
+              I would like to be kept updated on exclusive news, travel inspiration
+              and offers from The World’s 50 Best Beaches. To learn more, visit our
+              <a href="#">Privacy Policy</a>.
+            </label>
+            <button type="submit">SIGN UP</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; The World’s Best Inc, 2025.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

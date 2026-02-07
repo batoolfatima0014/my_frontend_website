@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Route Page</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: white;
+      z-index: 1000;
+      font-weight: 600;
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: black;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      padding: 6px 12px;
+      position: relative;
+    }
+
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0%;
+      height: 2px;
+      background-color: black;
+      transition: width 0.3s ease;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    .logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .logo img {
+      height: 100px;
+    }
+
+    .navbar-underline {
+      position: absolute;
+      top: 100%;
+      width: 100%;
+      height: 1px;
+      background-color: #333;
+    }
+
+    .route-header {
+      text-align: center;
+      margin-top: 140px;
+      padding: 40px 20px 20px;
+    }
+
+    .route-header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .route-header p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .route-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .route-section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .route-image {
+      flex: 1;
+    }
+
+    .route-image img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .route-text {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .route-text h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .route-text p {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    /* Footer (same as your style) */
+    .footer {
+      background-color: #ffffff;
+      color: #111111;
+      padding: 60px 20px 30px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border-top: 0.5px solid #9b9696;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-follow {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .footer-follow h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .social-icons a img {
+      width: 30px;
+      height: 30px;
+      margin: 0 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover img {
+      transform: scale(1.2);
+    }
+
+    .footer-logo-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .footer-logo-heading img {
+      max-width: 250px;
+      height: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 220px;
+      margin: 20px 10px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .footer-column ul li a:hover {
+      color: #000;
+    }
+
+    .footer-column.newsletter input[type="text"],
+    .footer-column.newsletter input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .footer-column.newsletter button {
+      padding: 10px 20px;
+      background-color: #111;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 13px;
+      color: #666;
+    }
+    @media (max-width: 992px) {
+  .route-section {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .route-text, .route-image {
+    flex: 1 1 100%;
+    padding: 10px;
+  }
+
+  .navbar ul {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-column {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-column.newsletter input,
+  .footer-column.newsletter button {
+    font-size: 14px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+     <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <ul class="nav-left">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#">DESTINATIONS</a></li>
+         <li><a href="gallery.html">GALLERY</a></li>
+      </ul>
+
+      <div class="logo">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <ul class="nav-right">
+        <li><a href="route.html">ROUTE </a></li>
+          <li><a href="About.html">ABOUT</a></li>
+           <li><a href="contact.html">CONTACT US</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Header -->
+  <header class="route-header">
+    <h1>Plan Your Route to the World's Best Beaches</h1>
+    <p>Explore stunning coastal spots and how to reach them easily.</p>
+  </header>
+
+  <!-- Route Sections -->
+  <section class="route-section">
+    <div class="route-image">
+      <img src="beach2.jpg" alt="Anse Source d'Argent">
+    </div>
+    <div class="route-text">
+      <h2>Anse Source Argent Seychelles</h2>
+      <p><strong>How to get there:</strong> Fly into Seychelles International Airport → Ferry to La Digue Island → Rent a bicycle or ox-cart.</p>
+      <p>This beach is known for its iconic granite boulders, turquoise waters, and white sand. Ideal for photography, swimming, and peaceful relaxation.</p>
+      <p><strong>Transportation:</strong> ✈️ Plane, 🚢 Ferry, 🚲 Bicycle or 🐂 Ox-cart</p>
+    </div>
+  </section>
+
+  <section class="route-section">
+    <div class="route-image">
+      <img src="beach3.jpg" alt="Navagio Beach, Greece">
+    </div>
+    <div class="route-text">
+      <h2>Navagio Beach, Greece</h2>
+      <p><strong>How to get there:</strong> Fly to Zakynthos → Taxi or Bus to Porto Vromi → Boat ride to Navagio Beach (Shipwreck Beach).</p>
+      <p>Famous for its shipwreck remains, sheer cliffs, and crystal-clear waters. A must-visit for adventurous travelers and photographers.</p>
+      <p><strong>Transportation:</strong> ✈️ Plane, 🚗 Taxi/Bus, 🚤 Boat</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-follow">
+        <h3>FOLLOW US</h3>
+        <div class="social-icons">
+          <a href="#"><img src="fb.svg" alt="Facebook"></a>
+          <a href="#"><img src="tw.svg" alt="Twitter"></a>
+          <a href="#"><img src="insta.svg" alt="Instagram"></a>
+          <a href="#"><img src="yt.svg" alt="YouTube"></a>
+        </div>
+      </div>
+
+      <div class="footer-logo-heading">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-column">
+          <ul>
+            <li><a href="#">The World’s Best, 2025</a></li>
+            <li><a href="#">North America’s Best 2025</a></li>
+            <li><a href="#">Europe’s Best, 2025</a></li>
+            <li><a href="#">Best of the Best</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Previous Lists</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>ABOUT US</h4>
+          <ul>
+           <li><a href="index.html">HOME</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="route.html">ROUTE</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>LEGAL</h4>
+          <ul>
+            <li><a href="#">Privacy & Cookies</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="footer-column newsletter">
+          <h4>BE THE FIRST TO HEAR ABOUT OUR NEW LISTS</h4>
+          <form>
+            <input type="text" placeholder="First Name*" required />
+            <input type="email" placeholder="Email Address*" required />
+            <input type="checkbox" id="updates" />
+            <label for="updates">
+              I want updates about travel inspiration and offers. See our
+              <a href="#">Privacy Policy</a>.
+            </label>
+            <button type="submit">SIGN UP</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; The World’s Best Inc, 2025.</p>
+    </div>
+  </footer>
+</body>
+</html>
